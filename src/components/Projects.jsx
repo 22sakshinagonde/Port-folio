@@ -7,6 +7,19 @@ export default function Projects() {
 
   const projectsData = [
     {
+      id: 'voicebridge',
+      title: 'VoiceBridge – AI-Powered Speech-to-Text & Translation Platform',
+      category: 'full-stack',
+      categoryLabel: 'Full-Stack Web',
+      shortDesc: 'VoiceBridge is an AI-powered web application that converts speech into text and helps users translate and manage transcripts through an easy-to-use interface.',
+      longDesc: 'VoiceBridge provides an accessible speech-to-text workflow for converting audio into transcripts, translating text, and managing transcript history. The application combines a React and TypeScript interface with an Express REST API backed by Supabase PostgreSQL.',
+      tech: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Supabase', 'PostgreSQL'],
+      icon: <Network className="w-8 h-8 text-cyan-400" />,
+      glowColor: 'rgba(34, 211, 238, 0.4)',
+      github: 'https://github.com/suvarnapatil91485-rgb/VoiceBridge',
+      demo: 'https://voicebridge1-wry8.onrender.com',
+    },
+    {
       id: 'tumor-classifier',
       title: 'Neurolink Brain Tumor Classifier',
       category: 'ai-ml',
@@ -178,22 +191,49 @@ export default function Projects() {
                   View Case Study &rarr;
                 </button>
                 <div className="flex items-center gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-400 hover:text-white transition-all duration-200"
-                    title="Source Repository"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={project.demo}
-                    className="p-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-400 hover:text-white transition-all duration-200"
-                    title="Live Demo"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  {project.id === 'voicebridge' ? (
+                    <>
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-300 hover:text-white text-xs font-semibold transition-all duration-200"
+                        title="Live Demo"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Live Demo
+                      </a>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-300 hover:text-white text-xs font-semibold transition-all duration-200"
+                        title="Source Repository"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        GitHub
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-400 hover:text-white transition-all duration-200"
+                        title="Source Repository"
+                      >
+                        <Github className="w-4 h-4" />
+                      </a>
+                      <a
+                        href={project.demo}
+                        className="p-1.5 rounded-lg border border-white/10 hover:border-white hover:bg-white/5 text-slate-400 hover:text-white transition-all duration-200"
+                        title="Live Demo"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             </article>
@@ -244,6 +284,17 @@ export default function Projects() {
               </div>
 
               <div className="flex items-center gap-4">
+                {selectedProject.id === 'voicebridge' && (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-btn text-white font-bold text-sm bg-gradient-btn-hover transition-all"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live Demo
+                  </a>
+                )}
                 <a
                   href={selectedProject.github}
                   target="_blank"
